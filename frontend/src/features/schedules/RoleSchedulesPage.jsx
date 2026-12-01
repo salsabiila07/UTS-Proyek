@@ -32,10 +32,10 @@ export default function RoleSchedulesPage({ role }) {
 
   return (
     <div className="role-schedules-page">
-      <PageHeader eyebrow={isPrincipal ? 'JADWAL SEKOLAH' : isCoach ? 'JADWAL PEMBINA' : 'JADWAL SISWA'} title={isPrincipal ? 'Jadwal ekstrakurikuler' : isCoach ? 'Jadwal kegiatan' : 'Jadwal ekstrakurikuler'} description="Jadwal rutin semua kegiatan beserta pembagian kelas." />
+      <PageHeader eyebrow={isPrincipal ? 'JADWAL SEKOLAH' : isCoach ? 'JADWAL PEMBINA' : 'JADWAL SISWA'} title={isPrincipal ? 'Jadwal ekstrakurikuler' : isCoach ? 'Jadwal kegiatan' : 'Jadwal ekstrakurikuler'} description={isPrincipal ? 'Jadwal rutin semua kegiatan beserta pembagian kelas.' : isCoach ? 'Jadwal kegiatan yang ditugaskan kepada Anda.' : 'Jadwal ekstrakurikuler dengan pendaftaran Anda yang telah disetujui.'} />
       {state.status === 'loading' && <div className="schedule-load-state" role="status">Memuat jadwal…</div>}
       {state.status === 'error' && <Card><EmptyState title="Jadwal belum dapat dimuat" description={state.error} action={<Button variant="outline" onClick={load}>Coba lagi</Button>} /></Card>}
-      {state.status === 'success' && state.schedules.length === 0 && <Card><EmptyState title="Belum ada jadwal" description="Jadwal kegiatan akan tampil di sini setelah tersedia." /></Card>}
+      {state.status === 'success' && state.schedules.length === 0 && <Card><EmptyState title="Belum ada jadwal" description={isCoach ? 'Jadwal ekstrakurikuler yang ditugaskan kepada Anda akan tampil di sini.' : isPrincipal ? 'Jadwal kegiatan akan tampil di sini setelah tersedia.' : 'Jadwal akan tampil setelah pendaftaran ekstrakurikuler Anda disetujui.'} /></Card>}
       {state.status === 'success' && state.schedules.length > 0 && <div className="role-schedule-view">
         <div className="schedule-view-toggle" role="group" aria-label="Tampilan jadwal">
           <Button variant={view === 'list' ? 'primary' : 'outline'} aria-pressed={view === 'list'} onClick={() => setView('list')}><List size={16} /> Daftar</Button>

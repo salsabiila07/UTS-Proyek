@@ -1,7 +1,9 @@
 {
   "name": "sim-ekskul-sd-n-2-giriharjo",
   "private": true,
+  "type": "module",
   "scripts": {
+    "dev": "node scripts/dev.js",
     "dev:frontend": "npm --prefix frontend run dev",
     "build": "npm --prefix frontend run build",
     "dev:backend": "npm --prefix backend run dev",

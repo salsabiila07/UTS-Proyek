@@ -22,8 +22,17 @@ function localDateValue(date) {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
 }
 
-export function listWeeklySchedules() {
-  return listExtracurriculars().flatMap((activity) => {
+export function listWeeklySchedules(user) {
+  const registeredActivityIds = user?.role === 'student'
+    ? new Set(listStudentRegistrations(user.id).filter((registration) => registration.status === 'accepted').map((registration) => registration.extracurricularId))
+    : null;
+  const assignedActivityIds = user?.role === 'coach'
+    ? new Set(listExtracurricularsForCoach(user.id).map((activity) => activity.id))
+    : null;
+  return listExtracurriculars()
+    .filter((activity) => !registeredActivityIds || registeredActivityIds.has(activity.id))
+    .filter((activity) => !assignedActivityIds || assignedActivityIds.has(activity.id))
+    .flatMap((activity) => {
     const slots = activity.classSchedules || [{ grades: [], day: activity.day, startTime: activity.startTime, endTime: activity.endTime }];
     return slots.map((slot, index) => {
       const occurrence = nextOccurrence(slot.day);
@@ -44,7 +53,7 @@ export function listWeeklySchedules() {
         recurring: true,
       };
     });
-  }).toSorted((a, b) => `${weekdays.indexOf(a.day)} ${a.startTime}`.localeCompare(`${weekdays.indexOf(b.day)} ${b.startTime}`));
+    }).toSorted((a, b) => `${weekdays.indexOf(a.day)} ${a.startTime}`.localeCompare(`${weekdays.indexOf(b.day)} ${b.startTime}`));
 }
 
 const first = nextOccurrence('Sabtu');

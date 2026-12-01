@@ -52,7 +52,7 @@ Inputs 42–44px, visible labels and focus ring. Tables in white surface with so
 - Attendance: activity/date context + student list with Hadir/Izin/Sakit/Alfa selectable states + Save.
 - Coach extracurricular management: searchable list and add/edit/delete actions limited to the signed-in coach's assigned activities.
 - Student attendance: read-only attendance history for the signed-in student, with activity, date, status, and notes.
-- Schedule: cards for students; coach schedule management for assigned extracurriculars; admin table management; principal read-only timetable for all extracurriculars; changed schedules get warning badge.
+- Schedule: student cards show only activities with accepted registrations; coach timetable and management cover activities assigned to that coach (the five initial activities share the demo coach); admin table management; principal read-only timetable for all extracurriculars; changed schedules get warning badge.
 - Assessment: extracurricular/period filters + table + form for skill, discipline, activity, development notes.
 - Reports: filter panel + preview + Print/Export PDF.
 

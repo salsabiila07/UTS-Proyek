@@ -39,7 +39,7 @@ Principal `/principal/dashboard`, `/principal/schedules`, `/principal/reports`. 
 15. **Integration QA**.
 16. **Role Dashboards & Registration Identity** — student dashboard for own registration statuses/schedules; coach dashboard for assigned participants/schedules; principal dashboard for report summaries; required name/class fields on each student registration, visible to admin. Update approved SOT contracts and verify role access and data flow.
 17. **Update Default Extracurricular Offerings** — seed and public previews contain only Tari, Pramuka, IT, Bahasa Inggris, and BTQ; remove sample schedules for retired activities and verify references.
-18. **All-Role Extracurricular Timetable** — show the weekly class schedules for all five approved activities in every role's Jadwal menu; keep role-specific schedule management and provide the principal with read-only access.
+18. **Role-Scoped Extracurricular Timetable** — show accepted student registrations in the student timetable; show the five initial activities assigned to the single demo coach in the coach timetable; keep admin and principal access to all activities, with principal read-only access.
 19. **Coach Extracurricular Management & Student Attendance History** — coaches create extracurriculars assigned to themselves and manage only their assigned activities; students view only their own attendance history. Enforce role and ownership in routes/API and verify data flow.
 
 ## Initial Data Contracts

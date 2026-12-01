@@ -43,7 +43,7 @@ export async function schedulesRouter(request, response) {
   const pathname = new URL(request.url, 'http://localhost').pathname;
   if (pathname === '/api/schedules/timetable' && request.method === 'GET') {
     if (!requireRole(request, response, 'admin', 'coach', 'student', 'principal')) return;
-    sendJson(response, 200, { success: true, message: 'Jadwal rutin ekstrakurikuler', data: listWeeklySchedules() });
+    sendJson(response, 200, { success: true, message: 'Jadwal rutin ekstrakurikuler', data: listWeeklySchedules(auth.user) });
     return;
   }
   if (pathname === '/api/schedules/mine/activities' && request.method === 'GET') {
